@@ -1,0 +1,46 @@
+version: 2
+
+sources:
+  - name: capstone
+    description: >
+      MIMIC-III derived dataset preprocessed for the Privacy-Utility Tradeoffs
+      in Healthcare AI capstone (DATA 698, CUNY SPS, Spring 2026; revised December 2026).
+      Access requires CITI training and PhysioNet Data Use Agreement.
+    database: your-gcp-project-id
+    schema: capstone_final_dataset
+    tables:
+      - name: final_table_v2
+        description: >
+          Preprocessed MIMIC-III cohort built by 05_final_dataset_v2.sql: adult admissions
+          ages 18-89 (age in full years), organ donor accounts excluded.
+          48,105 admissions from 36,558 patients.
+          Contains demographics, 6 lab values, and two prediction targets.
+        columns:
+          - name: subject_id
+            description: De-identified patient identifier (INT64).
+          - name: hadm_id
+            description: Hospital admission identifier (INT64).
+          - name: age_at_admission
+            description: Patient age at admission in full years. MIMIC-III shifts ages over 89, so the cohort keeps ages 18-89.
+          - name: gender
+            description: Patient gender (M/F).
+          - name: ethnicity
+            description: Raw ethnicity string (41 distinct values in MIMIC-III).
+          - name: admission_type
+            description: Admission type (EMERGENCY, ELECTIVE, URGENT).
+          - name: hospital_expire_flag
+            description: In-hospital mortality (1=died, 0=survived). 10.79% positive rate.
+          - name: readmitted_30
+            description: Next admission within 30 days of discharge (1=yes, 0=no). 6.17% of all admissions; 6.92% among survivors, the population used for the readmission task.
+          - name: creatinine
+            description: Serum creatinine (mg/dL).
+          - name: bun
+            description: Blood urea nitrogen (mg/dL).
+          - name: lactate
+            description: Serum lactate (mmol/L).
+          - name: bicarbonate
+            description: Serum bicarbonate (mEq/L).
+          - name: wbc
+            description: White blood cell count (K/uL).
+          - name: sodium
+            description: Serum sodium (mEq/L).

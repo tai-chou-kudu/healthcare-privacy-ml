@@ -1,0 +1,22 @@
+mimic_privacy:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth                          # uses gcloud ADC credentials
+      project: your-gcp-project-id
+      dataset: capstone_final_dataset
+      location: US
+      threads: 4
+      timeout_seconds: 300
+
+    # --- Service Account alternative (for CI/CD or teammates) ---
+    # prod:
+    #   type: bigquery
+    #   method: service-account
+    #   project: your-gcp-project-id
+    #   dataset: capstone_final_dataset
+    #   location: US
+    #   threads: 4
+    #   timeout_seconds: 300
+    #   keyfile: /path/to/your/service-account-key.json
