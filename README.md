@@ -153,7 +153,8 @@ README.md                            # This file
 - Admission-level features only, from a single institution
 - Readmission includes planned admissions, which standard readmission measures usually exclude
 - Ethnicity group and admission type were label-encoded (one number per category) instead of one-hot encoded, so the model treats them as if they had an order. Every model uses the same encoding, so the privacy comparisons still hold, but the baseline scores could change with one-hot encoding
-
+- Age bands are 10-year bins, so ages 18 and 19 form a small two-year band. Young adults may be suppressed more often at higher k
+  
 ---
 
 ## Future Work
