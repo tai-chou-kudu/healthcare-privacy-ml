@@ -151,6 +151,7 @@ README.md                            # This file
 - DP is per admission, so patients with several admissions get a weaker per-person guarantee
 - MIMIC-III only has admissions with an ICU stay at one hospital, so readmissions without an ICU stay, or to other hospitals, are missed
 - Admission-level features only, from a single institution
+- Ethnicity group, gender, and admission type were label-encoded (one number per category) instead of one-hot encoded, so the model treats them as if they had an order. Every model uses the same encoding, so the privacy comparisons still hold, but the baseline scores could change with one-hot encoding
 
 ---
 
@@ -162,7 +163,8 @@ README.md                            # This file
 - Lab values as quasi-identifiers, and clinically meaningful age bands instead of uniform 10-year bins
 - Patient-level DP (one admission per patient, or a bounded contribution per patient)
 - Comparison with federated learning and synthetic data generation
-
+- One-hot encode the categorical variables and rerun all experiments
+  
 ---
 
 ## References
