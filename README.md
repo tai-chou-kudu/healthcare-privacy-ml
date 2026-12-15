@@ -8,11 +8,11 @@ Tai Chou-Kudu | MS in Data Science | CUNY School of Professional Studies | DATA 
 
 ## Overview
 
-This project compares two privacy techniques, k-anonymity and differential privacy, on the MIMIC-III critical care database. I picked this topic because in this age of AI, more patient data is collected and shared to train models, and data breaches seem to be more and more common. I wondered how we can use machine learning for patients' good while still protecting their privacy. The main questions are how much model performance is lost when privacy protection is added, and whether that depends on the technique or on the prediction task.
+This project compares two privacy techniques, k-anonymity and differential privacy, on the MIMIC-III critical care database. I picked this topic because in this age of AI, more patient data is collected and shared to train models, and large data breaches are affecting more and more patients. I wondered how we can use machine learning for patients' good while still protecting their privacy. The main questions are how much model performance is lost when privacy protection is added, and whether that depends on the technique or on the prediction task.
 
 The two tasks are in-hospital mortality and 30-day readmission. K-anonymity changes the data before training, and differential privacy adds noise during training. The goal was not to build the best possible model but to measure the cost of each technique at several privacy settings, as a reference for data scientists and compliance teams.
 
-I used logistic regression so that changes in performance can be attributed to the privacy technique and not to model complexity.
+I used logistic regression so that changes in performance can be attributed mainly to the privacy technique and not to model complexity.
 
 This is the revised version from December 2026. It uses a corrected cohort table, groups the evaluation by patient (some patients have several admissions), and repeats the differential privacy and attack runs across several random seeds.
 
@@ -93,7 +93,7 @@ AUROC impact is measured against the baseline (k-anonymity) or the non-private r
 
 **Model and evaluation**
 - Logistic regression (scikit-learn; Pedregosa et al., 2011) with class_weight='balanced'; median imputation fit inside each training fold
-- 5-fold stratified cross-validation grouped by patient (`StratifiedGroupKFold`), so no patient is in both a training fold and a test fold (Saeb et al., 2017); AUROC and F1 come from the pooled out-of-fold predictions
+- 5-fold stratified cross-validation grouped by patient (`StratifiedGroupKFold`), so no patient is in both a training fold and a test fold (Saeb et al., 2017); AUROC comes from the pooled out-of-fold predictions
 - 95% confidence interval for the baseline AUROC from 1,000 bootstrap resamples of patients (Field & Welsh, 2007)
 
 **k-anonymity**
@@ -114,7 +114,7 @@ AUROC impact is measured against the baseline (k-anonymity) or the non-private r
 **Membership inference attack**
 - Confidence-based threshold attack (Yeom et al., 2018)
 - Patients split 50/50 into members and non-members; the attacker scores each record by the model's predicted probability of its true label
-- Reported as attack AUC and as true-positive rate at 1% and 0.1% false-positive rates (Carlini et al., 2022), over 5 random splits
+- Reported as attack AUC and as true-positive rate at 1% false-positive rate (Carlini et al., 2022), over 5 random splits
 
 ---
 
