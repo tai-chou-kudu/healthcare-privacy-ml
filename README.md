@@ -145,7 +145,7 @@ README.md                            # This file
 ## Limitations
 
 - I only tested logistic regression. More complex models are more likely to memorize records and could respond differently to both techniques
-- Lab values are not treated as quasi-identifiers, so k-anonymity here only protects against linkage on demographics
+- k-anonymity used only age band, gender, ethnicity group, and admission type as quasi-identifiers. Lab values were not included. Someone who knew a patient's lab results could still find a unique record.
 - The attack is a simple confidence threshold, weaker than shadow-model attacks (Shokri et al., 2017) or the likelihood ratio attack (Carlini et al., 2022)
 - The DP scaler uses each training fold's mean and standard deviation; a fully private pipeline would use domain-based bounds or a private scaler
 - DP is per admission, so patients with several admissions get a weaker per-person guarantee
@@ -162,7 +162,8 @@ README.md                            # This file
 - Random forest, gradient boosting, and neural networks, where membership leakage is more likely
 - Cross-visit features for readmission (prior admissions, days since last discharge, lab trends)
 - Stronger membership inference attacks (shadow models, likelihood ratio attack)
-- Lab values as quasi-identifiers, and clinically meaningful age bands instead of uniform 10-year bins
+- Add lab values as quasi-identifiers (for example, as ranges), then measure how many more records k-anonymity removes and how AUROC changes.
+- Use clinically meaningful age bands instead of uniform 10-year bins.
 - Patient-level DP (one admission per patient, or a bounded contribution per patient)
 - Comparison with federated learning and synthetic data generation
 - One-hot encode the categorical variables and rerun all experiments
